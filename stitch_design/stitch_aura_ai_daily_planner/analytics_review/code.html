@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Analytics &amp; Review</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-container": "#3e2400",
+                    "tertiary-fixed": "#ffddb8",
+                    "on-primary-fixed-variant": "#2f2ebe",
+                    "outline-variant": "#464554",
+                    "tertiary-container": "#ca8100",
+                    "surface-container-highest": "#2d3449",
+                    "inverse-primary": "#494bd6",
+                    "on-secondary-container": "#00311f",
+                    "surface-bright": "#31394d",
+                    "on-tertiary-fixed": "#2a1700",
+                    "on-secondary": "#003824",
+                    "outline": "#908fa0",
+                    "on-secondary-fixed-variant": "#005236",
+                    "inverse-surface": "#dae2fd",
+                    "on-surface": "#dae2fd",
+                    "secondary-container": "#00a572",
+                    "error-container": "#93000a",
+                    "on-secondary-fixed": "#002113",
+                    "secondary-fixed": "#6ffbbe",
+                    "surface-variant": "#2d3449",
+                    "secondary-fixed-dim": "#4edea3",
+                    "inverse-on-surface": "#283044",
+                    "surface-container-high": "#222a3d",
+                    "on-background": "#dae2fd",
+                    "on-error-container": "#ffdad6",
+                    "primary-container": "#8083ff",
+                    "error": "#ffb4ab",
+                    "on-error": "#690005",
+                    "surface-dim": "#0b1326",
+                    "secondary": "#4edea3",
+                    "on-tertiary-fixed-variant": "#653e00",
+                    "primary-fixed": "#e1e0ff",
+                    "background": "#0b1326",
+                    "surface-container-lowest": "#060e20",
+                    "surface-container-low": "#131b2e",
+                    "surface-container": "#171f33",
+                    "on-primary-container": "#0d0096",
+                    "on-tertiary": "#472a00",
+                    "surface-tint": "#c0c1ff",
+                    "primary-fixed-dim": "#c0c1ff",
+                    "tertiary": "#ffb95f",
+                    "tertiary-fixed-dim": "#ffb95f",
+                    "on-surface-variant": "#c7c4d7",
+                    "on-primary-fixed": "#07006c",
+                    "primary": "#c0c1ff",
+                    "on-primary": "#1000a9",
+                    "surface": "#0b1326"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-lg": "48px",
+                    "base": "8px",
+                    "stack-md": "24px",
+                    "container-padding": "24px",
+                    "stack-sm": "12px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "display-time": ["Inter"],
+                    "title-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "display-time": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "title-md": ["18px", {"lineHeight": "24px", "fontWeight": "500"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0b1326;
+            font-family: 'Inter', sans-serif;
+            color: #dae2fd;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .card-shadow {
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.5);
+        }
+
+        .active-glow {
+            box-shadow: 0 0 20px rgba(192, 193, 255, 0.15);
+        }
+
+        .chart-bar {
+            transition: height 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2d3449;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 bg-surface dark:bg-surface flex justify-between items-center px-container-padding py-stack-sm">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="Close up portrait of a young professional with dark hair, wearing a sleek slate-colored turtleneck. The lighting is soft and cinematic, coming from the side to create a sophisticated dark-mode aesthetic. The background is a blurred high-tech workspace with deep indigo and cool slate tones, maintaining a mood of technological calm and intelligent minimalism." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbYot5w3_3SjaTjRoIwGs4Udc5P_3WYxlgIrkNH_9Kgb3C33ieWuwrLuTlZiY-tPeIscXGdPDTVyD7uNRRvQgLeFEUqQtyegNWmgNMxTUnNi2jzfZ35BBKnULW9oEpZH3EhtIOU1wcO5yA64tB7j52ycwcIJfVbnU41-EXDiwrFZjYgaE4Kbu0cWCqog0WUOGtUl5_oGOrQY6okEyTvt_CXp2jdmGoY80gKs_jk4VGM44-TIxvf2uk5m9hCpsuQteU3JpCVsdCdQVl"/>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary dark:text-primary">Good Morning, Alex</h1>
+</div>
+<button class="material-symbols-outlined text-primary dark:text-primary hover:opacity-80 transition-opacity active:scale-95 transition-transform">
+            notifications
+        </button>
+</header>
+<main class="mt-20 px-container-padding max-w-5xl mx-auto space-y-stack-md">
+<!-- Daily Review Section -->
+<section class="space-y-base">
+<div class="flex items-center justify-between">
+<h2 class="font-title-md text-title-md text-on-surface">Daily Review</h2>
+<span class="text-label-sm font-label-sm text-secondary bg-secondary/10 px-3 py-1 rounded-full">Today</span>
+</div>
+<!-- Review Cards Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- AI Summary Card -->
+<div class="md:col-span-2 glass-panel p-stack-md rounded-[24px] card-shadow relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4">
+<div class="bg-primary/20 backdrop-blur-md rounded-full px-3 py-1 flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="text-label-sm font-label-sm text-primary uppercase tracking-widest">AI Insights</span>
+</div>
+</div>
+<div class="space-y-stack-sm">
+<p class="font-headline-lg text-headline-lg text-on-surface">You completed 80% today.</p>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                            Excellent momentum, Alex. You crushed your workout and deep-work reading session. The missed assignment is scheduled for tomorrow's peak focus window to minimize cognitive debt. Keep this rhythm.
+                        </p>
+</div>
+</div>
+<!-- Stats Summary -->
+<div class="bg-surface-container-high p-stack-md rounded-[24px] border border-outline-variant/30 flex flex-col justify-between">
+<div>
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase mb-2">Cognitive Load</p>
+<h3 class="font-display-time text-display-time text-primary">Optimal</h3>
+</div>
+<div class="flex items-end gap-1">
+<div class="h-2 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[80%]"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Status Lists -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Completed -->
+<div class="space-y-stack-sm">
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase px-2">Completed</h3>
+<div class="space-y-base">
+<!-- Task Item -->
+<div class="bg-surface-container p-gutter rounded-[24px] border-l-2 border-secondary flex items-center justify-between group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">fitness_center</span>
+</div>
+<div>
+<h4 class="font-title-md text-title-md text-on-surface opacity-40 line-through">Workout</h4>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Morning Strength Circle</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<!-- Task Item -->
+<div class="bg-surface-container p-gutter rounded-[24px] border-l-2 border-secondary flex items-center justify-between group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">menu_book</span>
+</div>
+<div>
+<h4 class="font-title-md text-title-md text-on-surface opacity-40 line-through">Reading</h4>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Deep Work: Session 02</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+</div>
+<!-- Missed -->
+<div class="space-y-stack-sm">
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase px-2">Missed</h3>
+<div class="space-y-base">
+<!-- Task Item -->
+<div class="bg-surface-container-low p-gutter rounded-[24px] border border-outline-variant/20 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-error/10 flex items-center justify-center text-error">
+<span class="material-symbols-outlined">assignment</span>
+</div>
+<div>
+<h4 class="font-title-md text-title-md text-on-surface">Assignment</h4>
+<p class="text-label-sm font-label-sm text-error">Delayed to Tomorrow</p>
+</div>
+</div>
+<button class="bg-primary px-4 py-2 rounded-full text-on-primary font-label-sm text-label-sm hover:opacity-90 active:scale-95 transition-all">
+                            Reschedule
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom Section: Weekly Analytics -->
+<section class="glass-panel p-stack-md rounded-[24px] space-y-stack-md active-glow">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="space-y-1">
+<h3 class="font-headline-lg text-headline-lg text-on-surface">Weekly Productivity</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Based on your activity from Oct 12 - Oct 18</p>
+</div>
+<div class="bg-surface-container-highest px-stack-sm py-base rounded-xl flex items-center gap-stack-sm">
+<div class="text-right">
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase">Avg. Completion</p>
+<p class="font-title-md text-title-md text-secondary">92.4%</p>
+</div>
+<div class="h-10 w-[1px] bg-outline-variant"></div>
+<div class="text-right">
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase">Deep Focus</p>
+<p class="font-title-md text-title-md text-primary">24h 12m</p>
+</div>
+</div>
+</div>
+<!-- Bar Chart -->
+<div class="h-64 w-full flex items-end justify-between px-gutter pt-stack-md relative">
+<!-- Background Grid Lines -->
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none pb-8 px-gutter">
+<div class="border-t border-outline-variant/10 w-full"></div>
+<div class="border-t border-outline-variant/10 w-full"></div>
+<div class="border-t border-outline-variant/10 w-full"></div>
+<div class="border-t border-outline-variant/10 w-full"></div>
+</div>
+<!-- Bars -->
+<div class="flex flex-col items-center gap-2 group cursor-pointer h-full justify-end">
+<div class="chart-bar w-8 md:w-12 bg-surface-variant rounded-t-lg group-hover:bg-primary/50" style="height: 60%"></div>
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase">Mon</span>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-pointer h-full justify-end">
+<div class="chart-bar w-8 md:w-12 bg-surface-variant rounded-t-lg group-hover:bg-primary/50" style="height: 85%"></div>
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase">Tue</span>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-pointer h-full justify-end">
+<div class="chart-bar w-8 md:w-12 bg-surface-variant rounded-t-lg group-hover:bg-primary/50" style="height: 45%"></div>
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase">Wed</span>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-pointer h-full justify-end">
+<div class="chart-bar w-8 md:w-12 bg-primary rounded-t-lg shadow-lg shadow-primary/20" style="height: 95%"></div>
+<span class="text-label-sm font-label-sm text-primary uppercase">Thu</span>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-pointer h-full justify-end">
+<div class="chart-bar w-8 md:w-12 bg-surface-variant rounded-t-lg group-hover:bg-primary/50" style="height: 75%"></div>
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase">Fri</span>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-pointer h-full justify-end">
+<div class="chart-bar w-8 md:w-12 bg-surface-variant rounded-t-lg group-hover:bg-primary/50" style="height: 30%"></div>
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase">Sat</span>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-pointer h-full justify-end">
+<div class="chart-bar w-8 md:w-12 bg-surface-variant rounded-t-lg group-hover:bg-primary/50" style="height: 80%"></div>
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase">Sun</span>
+</div>
+</div>
+</section>
+<!-- Environmental Decor (Floating Aura) -->
+<div class="fixed top-1/2 -right-32 w-64 h-64 bg-primary/10 rounded-full blur-[120px] -z-10"></div>
+<div class="fixed bottom-1/4 -left-32 w-64 h-64 bg-secondary/5 rounded-full blur-[120px] -z-10"></div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-gutter py-base bg-surface-container dark:bg-surface-container shadow-md rounded-t-xl border-t border-outline-variant">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:text-primary transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:text-primary transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">checklist</span>
+<span class="font-label-sm text-label-sm">Tasks</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:text-primary transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="font-label-sm text-label-sm">AI Assistant</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-full px-4 py-1 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">insights</span>
+<span class="font-label-sm text-label-sm">Analytics</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:text-primary transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction: Chart animation on load
+        document.addEventListener('DOMContentLoaded', () => {
+            const bars = document.querySelectorAll('.chart-bar');
+            bars.forEach((bar, index) => {
+                const targetHeight = bar.style.height;
+                bar.style.height = '0';
+                setTimeout(() => {
+                    bar.style.height = targetHeight;
+                }, 100 * index);
+            });
+        });
+    </script>
+</body></html>

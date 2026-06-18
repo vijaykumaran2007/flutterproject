@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Intelligent Dashboard | Vijay</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-container": "#3e2400",
+                      "tertiary-fixed": "#ffddb8",
+                      "on-primary-fixed-variant": "#2f2ebe",
+                      "outline-variant": "#464554",
+                      "tertiary-container": "#ca8100",
+                      "surface-container-highest": "#2d3449",
+                      "inverse-primary": "#494bd6",
+                      "on-secondary-container": "#00311f",
+                      "surface-bright": "#31394d",
+                      "on-tertiary-fixed": "#2a1700",
+                      "on-secondary": "#003824",
+                      "outline": "#908fa0",
+                      "on-secondary-fixed-variant": "#005236",
+                      "inverse-surface": "#dae2fd",
+                      "on-surface": "#dae2fd",
+                      "secondary-container": "#00a572",
+                      "error-container": "#93000a",
+                      "on-secondary-fixed": "#002113",
+                      "secondary-fixed": "#6ffbbe",
+                      "surface-variant": "#2d3449",
+                      "secondary-fixed-dim": "#4edea3",
+                      "inverse-on-surface": "#283044",
+                      "surface-container-high": "#222a3d",
+                      "on-background": "#dae2fd",
+                      "on-error-container": "#ffdad6",
+                      "primary-container": "#8083ff",
+                      "error": "#ffb4ab",
+                      "on-error": "#690005",
+                      "surface-dim": "#0b1326",
+                      "secondary": "#4edea3",
+                      "on-tertiary-fixed-variant": "#653e00",
+                      "primary-fixed": "#e1e0ff",
+                      "background": "#0b1326",
+                      "surface-container-lowest": "#060e20",
+                      "surface-container-low": "#131b2e",
+                      "surface-container": "#171f33",
+                      "on-primary-container": "#0d0096",
+                      "on-tertiary": "#472a00",
+                      "surface-tint": "#c0c1ff",
+                      "primary-fixed-dim": "#c0c1ff",
+                      "tertiary": "#ffb95f",
+                      "tertiary-fixed-dim": "#ffb95f",
+                      "on-surface-variant": "#c7c4d7",
+                      "on-primary-fixed": "#07006c",
+                      "primary": "#c0c1ff",
+                      "on-primary": "#1000a9",
+                      "surface": "#0b1326"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-lg": "48px",
+                      "base": "8px",
+                      "stack-md": "24px",
+                      "container-padding": "24px",
+                      "stack-sm": "12px",
+                      "gutter": "16px"
+              },
+              "fontFamily": {
+                      "display-time": ["Inter"],
+                      "title-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "headline-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "display-time": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "title-md": ["18px", {"lineHeight": "24px", "fontWeight": "500"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+        .timeline-line {
+            background: linear-gradient(to bottom, #464554 0%, #464554 100%);
+        }
+        .ai-glow {
+            box-shadow: 0 0 20px rgba(128, 131, 255, 0.15);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+        .current-time-pulse {
+            animation: pulse-slow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-32">
+<!-- Top AppBar Component -->
+<header class="fixed top-0 left-0 w-full z-40 bg-surface flex justify-between items-center px-container-padding py-stack-sm">
+<div class="flex items-center gap-stack-sm">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container-highest border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional high-resolution close-up portrait of a young Indian man with a friendly expression. He is wearing a dark charcoal turtleneck. The background is a soft-focus modern office with ambient indigo and slate blue lighting, creating a calm and intelligent atmosphere consistent with the technological minimalism brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdPsUmPeyqXuENbN05MuycKSCDxIcJh9tsgABSs1blGKLufXP8echXQlChLrGlDnfgpQSczi4cM8_r-L4tSqubmrfcPSaZDRKerMtTKy61o3sjRP56YK8qyNKAXVBDAk0oZHszWdSnOsae2U-I0UX4we2vSGW8RsL_a4QUqpP7kAUyKS8_1kGhF6E7EdhqBs18jyiMG-iaXGPnCKRp1t8a-GrJuodE_YnEygkVZMAcy8lM--CY1MqqifQbE9xl6kNRJ3jmzvJXaeZT"/>
+</div>
+<div class="flex flex-col">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">Good Morning, Vijay</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant" id="current-date-display">Monday, October 24</p>
+</div>
+</div>
+<button class="w-12 h-12 flex items-center justify-center rounded-full text-primary hover:opacity-80 transition-opacity active:scale-95">
+<span class="material-symbols-outlined text-[28px]" data-icon="notifications">notifications</span>
+</button>
+</header>
+<main class="mt-24 px-container-padding space-y-stack-md">
+<!-- Hero: Daily Progress & AI Insight -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-stack-md">
+<div class="md:col-span-12 glass-card rounded-[24px] p-container-padding relative overflow-hidden">
+<div class="flex flex-col md:flex-row items-center gap-stack-md">
+<!-- Progress Ring -->
+<div class="relative w-32 h-32 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90">
+<circle class="text-surface-container-highest" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-primary" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-dasharray="364.4" stroke-dashoffset="120.2" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-display-time text-[24px] leading-tight text-on-surface">8/12</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">TASKS</span>
+</div>
+</div>
+<div class="flex-1 text-center md:text-left">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container/10 border border-primary/20 mb-2">
+<span class="material-symbols-outlined text-[14px] text-primary" data-icon="auto_awesome">auto_awesome</span>
+<span class="font-label-sm text-label-sm text-primary tracking-wide">AI OPTIMIZED</span>
+</div>
+<h2 class="font-title-md text-title-md mb-1">Great momentum, Vijay.</h2>
+<p class="font-body-md text-on-surface-variant">You've completed 67% of your daily goals. Finish your Python study to stay on track for the week.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Upcoming Reminder Card -->
+<div class="glass-card rounded-[24px] p-stack-sm flex items-center gap-4 border-l-4 border-primary">
+<div class="w-12 h-12 bg-primary-container rounded-xl flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined" data-icon="timer">timer</span>
+</div>
+<div class="flex-1">
+<p class="font-label-sm text-label-sm text-primary">UPCOMING REMINDER</p>
+<h3 class="font-title-md text-title-md">Python Study starts in 32 Minutes</h3>
+</div>
+<button class="p-2 text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+<!-- Timeline Section -->
+<section class="space-y-stack-sm">
+<div class="flex items-center justify-between">
+<h2 class="font-title-md text-title-md text-on-surface">Today's Schedule</h2>
+<button class="text-primary font-label-sm text-label-sm uppercase tracking-wider">View Full</button>
+</div>
+<div class="relative pl-8 pt-4">
+<!-- Vertical Line -->
+<div class="absolute left-[11px] top-0 bottom-0 w-[2px] timeline-line opacity-30"></div>
+<!-- Schedule Items -->
+<div class="space-y-stack-md">
+<!-- Item 1: Workout -->
+<div class="relative">
+<div class="absolute -left-[26px] top-1.5 w-4 h-4 rounded-full border-2 border-primary bg-background z-10"></div>
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">7:00 AM — 8:00 AM</span>
+<div class="glass-card p-4 rounded-xl opacity-60">
+<div class="flex items-center justify-between">
+<h4 class="font-title-md text-title-md line-through">Morning Workout</h4>
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<p class="text-on-surface-variant font-body-md">Upper body focus • Gym</p>
+</div>
+</div>
+</div>
+<!-- Current Time Indicator -->
+<div class="relative flex items-center -ml-8 py-2 z-20">
+<div class="w-full h-[2px] bg-primary/40 relative">
+<div class="absolute -top-1 left-[7px] w-2.5 h-2.5 rounded-full bg-primary current-time-pulse shadow-[0_0_8px_rgba(192,193,255,0.8)]"></div>
+</div>
+<span class="absolute right-0 -top-2 px-2 py-0.5 bg-primary text-on-primary font-label-sm text-[10px] rounded-md shadow-sm">NOW</span>
+</div>
+<!-- Item 2: College -->
+<div class="relative">
+<div class="absolute -left-[26px] top-1.5 w-4 h-4 rounded-full border-2 border-primary bg-background z-10"></div>
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-primary font-bold">9:00 AM — 2:00 PM</span>
+<div class="glass-card p-4 rounded-xl border-l-2 border-primary">
+<div class="flex items-center justify-between">
+<h4 class="font-title-md text-title-md">College Lectures</h4>
+<span class="material-symbols-outlined text-primary" data-icon="school">school</span>
+</div>
+<p class="text-on-surface-variant font-body-md">Advanced Mathematics &amp; Networking</p>
+</div>
+</div>
+</div>
+<!-- Item 3: Python -->
+<div class="relative">
+<div class="absolute -left-[26px] top-1.5 w-4 h-4 rounded-full border-2 border-outline-variant bg-background z-10"></div>
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">6:00 PM — 8:00 PM</span>
+<div class="glass-card p-4 rounded-xl">
+<div class="flex items-center justify-between">
+<h4 class="font-title-md text-title-md">Python Study</h4>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="terminal">terminal</span>
+</div>
+<p class="text-on-surface-variant font-body-md">Django Framework &amp; API Integration</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Grid Insights -->
+<section class="grid grid-cols-2 gap-stack-sm">
+<div class="glass-card p-4 rounded-3xl col-span-1">
+<span class="material-symbols-outlined text-tertiary mb-2" data-icon="insights">insights</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Focus Score</p>
+<p class="font-title-md text-title-md text-tertiary">84%</p>
+</div>
+<div class="glass-card p-4 rounded-3xl col-span-1">
+<span class="material-symbols-outlined text-secondary mb-2" data-icon="bolt">bolt</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Streak</p>
+<p class="font-title-md text-title-md text-secondary">12 Days</p>
+</div>
+</section>
+</main>
+<!-- Quick Action FABs -->
+<div class="fixed bottom-24 right-container-padding flex flex-col gap-stack-sm items-end z-30">
+<button class="flex items-center gap-2 bg-surface-container-highest text-on-surface px-6 py-3 rounded-full shadow-lg border border-outline-variant active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[20px]" data-icon="calendar_today">calendar_today</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Plan My Day</span>
+</button>
+<button class="flex items-center gap-2 bg-primary text-on-primary px-6 py-4 rounded-full shadow-[0_8px_24px_rgba(73,75,214,0.4)] ai-glow active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[24px]" data-icon="auto_awesome" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-title-md text-title-md">Ask AI</span>
+</button>
+</div>
+<!-- Bottom Navigation Bar Component -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-surface-container flex justify-around items-center px-gutter py-base rounded-t-xl shadow-md border-t border-outline-variant">
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="home" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="checklist">checklist</span>
+<span class="font-label-sm text-label-sm">Tasks</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+<span class="font-label-sm text-label-sm">AI Assistant</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="insights">insights</span>
+<span class="font-label-sm text-label-sm">Analytics</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</nav>
+<script>
+        // Update live time and date
+        function updateDateTime() {
+            const now = new Date();
+            const dateOptions = { weekday: 'long', month: 'long', day: 'numeric' };
+            document.getElementById('current-date-display').textContent = now.toLocaleDateString('en-US', dateOptions);
+        }
+        
+        setInterval(updateDateTime, 60000);
+        updateDateTime();
+
+        // Micro-interactions for glass cards
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('touchstart', () => {
+                card.style.transform = 'scale(0.98)';
+                card.style.transition = 'transform 0.2s ease';
+            });
+            card.addEventListener('touchend', () => {
+                card.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body></html>

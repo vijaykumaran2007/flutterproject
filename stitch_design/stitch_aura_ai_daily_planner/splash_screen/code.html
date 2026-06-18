@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aura AI - Splash</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-container": "#3e2400",
+                    "tertiary-fixed": "#ffddb8",
+                    "on-primary-fixed-variant": "#2f2ebe",
+                    "outline-variant": "#464554",
+                    "tertiary-container": "#ca8100",
+                    "surface-container-highest": "#2d3449",
+                    "inverse-primary": "#494bd6",
+                    "on-secondary-container": "#00311f",
+                    "surface-bright": "#31394d",
+                    "on-tertiary-fixed": "#2a1700",
+                    "on-secondary": "#003824",
+                    "outline": "#908fa0",
+                    "on-secondary-fixed-variant": "#005236",
+                    "inverse-surface": "#dae2fd",
+                    "on-surface": "#dae2fd",
+                    "secondary-container": "#00a572",
+                    "error-container": "#93000a",
+                    "on-secondary-fixed": "#002113",
+                    "secondary-fixed": "#6ffbbe",
+                    "surface-variant": "#2d3449",
+                    "secondary-fixed-dim": "#4edea3",
+                    "inverse-on-surface": "#283044",
+                    "surface-container-high": "#222a3d",
+                    "on-background": "#dae2fd",
+                    "on-error-container": "#ffdad6",
+                    "primary-container": "#8083ff",
+                    "error": "#ffb4ab",
+                    "on-error": "#690005",
+                    "surface-dim": "#0b1326",
+                    "secondary": "#4edea3",
+                    "on-tertiary-fixed-variant": "#653e00",
+                    "primary-fixed": "#e1e0ff",
+                    "background": "#0b1326",
+                    "surface-container-lowest": "#060e20",
+                    "surface-container-low": "#131b2e",
+                    "surface-container": "#171f33",
+                    "on-primary-container": "#0d0096",
+                    "on-tertiary": "#472a00",
+                    "surface-tint": "#c0c1ff",
+                    "primary-fixed-dim": "#c0c1ff",
+                    "tertiary": "#ffb95f",
+                    "tertiary-fixed-dim": "#ffb95f",
+                    "on-surface-variant": "#c7c4d7",
+                    "on-primary-fixed": "#07006c",
+                    "primary": "#c0c1ff",
+                    "on-primary": "#1000a9",
+                    "surface": "#0b1326"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-lg": "48px",
+                    "base": "8px",
+                    "stack-md": "24px",
+                    "container-padding": "24px",
+                    "stack-sm": "12px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "display-time": ["Inter"],
+                    "title-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "display-time": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "title-md": ["18px", {"lineHeight": "24px", "fontWeight": "500"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0b1326;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .aura-glow {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(192, 193, 255, 0.15) 0%, rgba(192, 193, 255, 0) 70%);
+            filter: blur(40px);
+            animation: pulse 4s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+        }
+
+        .loading-bar-container {
+            width: 200px;
+            height: 2px;
+            background: rgba(144, 143, 160, 0.2);
+            border-radius: 9999px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .loading-bar-progress {
+            position: absolute;
+            height: 100%;
+            width: 30%;
+            background: #c0c1ff;
+            border-radius: 9999px;
+            animation: move-loading 2s infinite ease-in-out;
+            box-shadow: 0 0 10px #c0c1ff;
+        }
+
+        @keyframes move-loading {
+            0% { left: -30%; }
+            100% { left: 100%; }
+        }
+
+        .fade-in {
+            animation: fadeIn 1.2s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background">
+<!-- Atmospheric Background Shader Placeholder -->
+
+<!-- Visual Anchor: Glow -->
+<div class="aura-glow"></div>
+<!-- Main Content Canvas -->
+<main class="relative z-10 flex flex-col items-center justify-center text-center px-container-padding">
+<!-- Brand Identity Section -->
+<div class="fade-in flex flex-col items-center" style="animation-delay: 0.2s;">
+<div class="mb-stack-md relative">
+<!-- Logo Representation using Icon + Typography -->
+<div class="w-20 h-20 rounded-full bg-surface-container flex items-center justify-center border border-outline-variant/30 shadow-2xl">
+<span class="material-symbols-outlined text-[48px] text-primary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<!-- Subtle Orbit Animation via JS or CSS could go here -->
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary tracking-tight mb-2">
+                Aura AI
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-[280px]">
+                Your intelligent daily planner
+            </p>
+</div>
+<!-- Progress Indicator -->
+<div class="fixed bottom-32 fade-in flex flex-col items-center" style="animation-delay: 0.8s;">
+<div class="loading-bar-container">
+<div class="loading-bar-progress"></div>
+</div>
+<span class="mt-4 font-label-sm text-label-sm text-outline tracking-[0.2em] uppercase">
+                Optimizing your flow
+            </span>
+</div>
+</main>
+<!-- Micro-interaction Script -->
+<script>
+        // Simulate a slight parallax move on mouse or gyro
+        document.addEventListener('mousemove', (e) => {
+            const glow = document.querySelector('.aura-glow');
+            const x = (e.clientX / window.innerWidth - 0.5) * 40;
+            const y = (e.clientY / window.innerHeight - 0.5) * 40;
+            glow.style.transform = `translate(${x}px, ${y}px)`;
+        });
+
+        // Intent: Transition to dashboard after a delay (simulated)
+        // In a real app, this would wait for data initialization
+        setTimeout(() => {
+            document.body.classList.add('transition-opacity', 'duration-1000', 'opacity-0');
+            // window.location.href = '/dashboard'; 
+        }, 4500);
+    </script>
+<!-- Hidden semantic hooks for the generator -->
+<div style="display:none">
+<!-- The user is on a splash screen, so navigation components are suppressed as per "The Destination Rule" -->
+</div>
+</body></html>

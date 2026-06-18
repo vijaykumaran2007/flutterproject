@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Assistant - Intelligent Minimalism</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-container": "#3e2400",
+                    "tertiary-fixed": "#ffddb8",
+                    "on-primary-fixed-variant": "#2f2ebe",
+                    "outline-variant": "#464554",
+                    "tertiary-container": "#ca8100",
+                    "surface-container-highest": "#2d3449",
+                    "inverse-primary": "#494bd6",
+                    "on-secondary-container": "#00311f",
+                    "surface-bright": "#31394d",
+                    "on-tertiary-fixed": "#2a1700",
+                    "on-secondary": "#003824",
+                    "outline": "#908fa0",
+                    "on-secondary-fixed-variant": "#005236",
+                    "inverse-surface": "#dae2fd",
+                    "on-surface": "#dae2fd",
+                    "secondary-container": "#00a572",
+                    "error-container": "#93000a",
+                    "on-secondary-fixed": "#002113",
+                    "secondary-fixed": "#6ffbbe",
+                    "surface-variant": "#2d3449",
+                    "secondary-fixed-dim": "#4edea3",
+                    "inverse-on-surface": "#283044",
+                    "surface-container-high": "#222a3d",
+                    "on-background": "#dae2fd",
+                    "on-error-container": "#ffdad6",
+                    "primary-container": "#8083ff",
+                    "error": "#ffb4ab",
+                    "on-error": "#690005",
+                    "surface-dim": "#0b1326",
+                    "secondary": "#4edea3",
+                    "on-tertiary-fixed-variant": "#653e00",
+                    "primary-fixed": "#e1e0ff",
+                    "background": "#0b1326",
+                    "surface-container-lowest": "#060e20",
+                    "surface-container-low": "#131b2e",
+                    "surface-container": "#171f33",
+                    "on-primary-container": "#0d0096",
+                    "on-tertiary": "#472a00",
+                    "surface-tint": "#c0c1ff",
+                    "primary-fixed-dim": "#c0c1ff",
+                    "tertiary": "#ffb95f",
+                    "tertiary-fixed-dim": "#ffb95f",
+                    "on-surface-variant": "#c7c4d7",
+                    "on-primary-fixed": "#07006c",
+                    "primary": "#c0c1ff",
+                    "on-primary": "#1000a9",
+                    "surface": "#0b1326"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-lg": "48px",
+                    "base": "8px",
+                    "stack-md": "24px",
+                    "container-padding": "24px",
+                    "stack-sm": "12px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "display-time": ["Inter"],
+                    "title-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "display-time": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "title-md": ["18px", {"lineHeight": "24px", "fontWeight": "500"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0b1326;
+            font-family: 'Inter', sans-serif;
+            color: #dae2fd;
+        }
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+        .ai-aura {
+            background: linear-gradient(135deg, rgba(192, 193, 255, 0.1), rgba(78, 222, 163, 0.05));
+            border: 1px solid rgba(192, 193, 255, 0.2);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #2d3449;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface flex flex-col h-screen overflow-hidden">
+<!-- Top Navigation Anchor -->
+<header class="bg-surface dark:bg-surface text-primary dark:text-primary flex justify-between items-center w-full px-container-padding py-stack-sm z-10">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-variant flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of Alex, a high-performing professional. The lighting is sophisticated with soft blue rim lights, creating a high-end tech-executive aesthetic. The background is a clean, dark slate color with subtle depth, matching a premium dark mode UI. Alex has a focused, intelligent expression, representing modern leadership." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwOa8pX1iICH48Buvpm0OaGjaRVE0dF8JGb_44-O4J6zI5lvFWTxfqo1qPdSsnCdLSi2Tdo9eJO_031gBH1KKF6nDZVWwRP_BAh1bNVKuNXosfPydF9SS8qo63V7nlD_llaevUymTMNvIeYBuWdU-BJn3eIpHmPh_oB8rthaztITlMkMArqZUUN-Ops6YyhKV21XbJ1hysaGg6b13bBNBNJYL1V6O8bVD4MS9g7N4V0aLm16KQLEXrK58OaPmlrGjbiIm-AyJQkRGf"/>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold tracking-tight">AI Assistant</h1>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:opacity-80 transition-opacity p-2">notifications</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow overflow-y-auto px-container-padding py-stack-md flex flex-col gap-stack-md custom-scrollbar">
+<!-- Welcome / AI Header -->
+<div class="flex flex-col items-center justify-center py-stack-lg text-center gap-base">
+<div class="w-20 h-20 rounded-full bg-primary-container/20 flex items-center justify-center relative mb-4">
+<div class="absolute inset-0 rounded-full animate-pulse bg-primary/10 blur-xl"></div>
+<span class="material-symbols-outlined text-[40px] text-primary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">How can I optimize your day?</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-sm">I've analyzed your schedule. Your cognitive peak is in 45 minutes.</p>
+</div>
+<!-- Conversation Stream -->
+<div class="flex flex-col gap-stack-md">
+<!-- User Message -->
+<div class="flex justify-end pl-12">
+<div class="bg-primary text-on-primary font-body-lg text-body-lg py-3 px-5 rounded-3xl rounded-tr-sm shadow-lg">
+                    I need to wrap up the Q4 projections before noon. What's the fastest way to get it done?
+                </div>
+</div>
+<!-- AI Response -->
+<div class="flex gap-4 pr-12">
+<div class="flex-shrink-0 w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px] text-primary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div class="flex flex-col gap-base">
+<div class="font-body-lg text-body-lg text-on-surface leading-relaxed">
+                        Based on your current speed, prioritizing the <span class="text-secondary font-semibold">Expense Analytics</span> first will clear the biggest hurdle. 
+                        <br/><br/>
+                        I've blocked out 90 minutes of "Deep Work" on your calendar starting now. I'll silence your Slack notifications and only alert you if there's an emergency from the Finance Team.
+                    </div>
+<!-- AI Aura Chip -->
+<div class="flex">
+<div class="ai-aura px-3 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">Optimized Schedule</span>
+</div>
+</div>
+</div>
+</div>
+<!-- User Message -->
+<div class="flex justify-end pl-12">
+<div class="bg-primary text-on-primary font-body-lg text-body-lg py-3 px-5 rounded-3xl rounded-tr-sm shadow-lg">
+                    Sounds perfect. Move my 11:30 standup to tomorrow morning.
+                </div>
+</div>
+<!-- AI Response -->
+<div class="flex gap-4 pr-12">
+<div class="flex-shrink-0 w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px] text-primary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div class="flex flex-col gap-base">
+<div class="font-body-lg text-body-lg text-on-surface leading-relaxed">
+                        Done. The 11:30 standup is now scheduled for tomorrow at 9:00 AM. I've sent a notification to the participants. You now have a clear path until 1:00 PM.
+                    </div>
+</div>
+</div>
+</div>
+<!-- Padding for bottom input -->
+<div class="h-32 flex-shrink-0"></div>
+</main>
+<!-- Bottom Action Area -->
+<div class="fixed bottom-0 left-0 w-full z-50">
+<!-- Suggestion Chips -->
+<div class="flex overflow-x-auto gap-base px-container-padding pb-4 no-scrollbar">
+<button class="flex-shrink-0 glass-panel hover:bg-surface-variant transition-colors px-4 py-2 rounded-full font-label-sm text-label-sm text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+                Plan my day
+            </button>
+<button class="flex-shrink-0 glass-panel hover:bg-surface-variant transition-colors px-4 py-2 rounded-full font-label-sm text-label-sm text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">next_plan</span>
+                What's next?
+            </button>
+<button class="flex-shrink-0 glass-panel hover:bg-surface-variant transition-colors px-4 py-2 rounded-full font-label-sm text-label-sm text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">event_busy</span>
+                Reschedule work
+            </button>
+</div>
+<!-- Chat Input Bar -->
+<div class="bg-surface-container border-t border-outline-variant px-container-padding py-stack-sm pb-10">
+<div class="flex items-center gap-base glass-panel rounded-full px-4 py-2 ring-1 ring-white/5 focus-within:ring-primary/50 transition-all">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">attach_file</button>
+<input class="bg-transparent border-none focus:ring-0 flex-grow font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant/50" placeholder="Message Assistant..." type="text"/>
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-surface-variant transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">mic</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-lg hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">arrow_upward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Shared Component: BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-gutter py-base bg-surface-container-low dark:bg-surface-container-low border-t border-outline-variant shadow-md rounded-t-xl md:hidden">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:text-primary transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:text-primary transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">checklist</span>
+<span class="font-label-sm text-label-sm">Tasks</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-full px-4 py-1 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-label-sm text-label-sm">AI Assistant</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:text-primary transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">insights</span>
+<span class="font-label-sm text-label-sm">Analytics</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:text-primary transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</nav>
+</div>
+<!-- Micro-interaction Script -->
+<script>
+        document.querySelectorAll('button, a').forEach(el => {
+            el.addEventListener('click', (e) => {
+                const ripple = document.createElement('span');
+                ripple.classList.add('ripple');
+                el.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+    </script>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .ripple {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: scale(0);
+            animation: ripple 0.6s linear;
+            pointer-events: none;
+        }
+        @keyframes ripple {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+    </style>
+</body></html>

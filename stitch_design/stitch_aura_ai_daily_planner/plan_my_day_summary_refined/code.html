@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Plan My Day | AI Optimized Schedule</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary-container": "#3e2400",
+            "tertiary-fixed": "#ffddb8",
+            "on-primary-fixed-variant": "#2f2ebe",
+            "outline-variant": "#464554",
+            "tertiary-container": "#ca8100",
+            "surface-container-highest": "#2d3449",
+            "inverse-primary": "#494bd6",
+            "on-secondary-container": "#00311f",
+            "surface-bright": "#31394d",
+            "on-tertiary-fixed": "#2a1700",
+            "on-secondary": "#003824",
+            "outline": "#908fa0",
+            "on-secondary-fixed-variant": "#005236",
+            "inverse-surface": "#dae2fd",
+            "on-surface": "#dae2fd",
+            "secondary-container": "#00a572",
+            "error-container": "#93000a",
+            "on-secondary-fixed": "#002113",
+            "secondary-fixed": "#6ffbbe",
+            "surface-variant": "#2d3449",
+            "secondary-fixed-dim": "#4edea3",
+            "inverse-on-surface": "#283044",
+            "surface-container-high": "#222a3d",
+            "on-background": "#dae2fd",
+            "on-error-container": "#ffdad6",
+            "primary-container": "#8083ff",
+            "error": "#ffb4ab",
+            "on-error": "#690005",
+            "surface-dim": "#0b1326",
+            "secondary": "#4edea3",
+            "on-tertiary-fixed-variant": "#653e00",
+            "primary-fixed": "#e1e0ff",
+            "background": "#0b1326",
+            "surface-container-lowest": "#060e20",
+            "surface-container-low": "#131b2e",
+            "surface-container": "#171f33",
+            "on-primary-container": "#0d0096",
+            "on-tertiary": "#472a00",
+            "surface-tint": "#c0c1ff",
+            "primary-fixed-dim": "#c0c1ff",
+            "tertiary": "#ffb95f",
+            "tertiary-fixed-dim": "#ffb95f",
+            "on-surface-variant": "#c7c4d7",
+            "on-primary-fixed": "#07006c",
+            "primary": "#c0c1ff",
+            "on-primary": "#1000a9",
+            "surface": "#0b1326"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "stack-lg": "48px",
+            "base": "8px",
+            "stack-md": "24px",
+            "container-padding": "24px",
+            "stack-sm": "12px",
+            "gutter": "16px"
+          },
+          "fontFamily": {
+            "display-time": ["Inter"],
+            "title-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-lg-mobile": ["Inter"],
+            "headline-lg": ["Inter"]
+          },
+          "fontSize": {
+            "display-time": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "title-md": ["18px", {"lineHeight": "24px", "fontWeight": "500"}],
+            "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+            "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+            "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+            "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+            "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      background-color: #0b1326;
+      background-image: radial-gradient(circle at 50% 0%, rgba(128, 131, 255, 0.05) 0%, transparent 70%);
+      color: #dae2fd;
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+    .glass-card {
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.4) 0%, rgba(19, 27, 46, 0.6) 100%);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.03);
+      box-shadow: 0 4px 24px -4px rgba(0, 0, 0, 0.2);
+    }
+    .glass-card:hover {
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.6) 0%, rgba(19, 27, 46, 0.8) 100%);
+      border: 1px solid rgba(192, 193, 255, 0.1);
+    }
+    .timeline-line {
+      width: 1px;
+      background: linear-gradient(to bottom, rgba(70, 69, 84, 0.2) 0%, rgba(192, 193, 255, 0.4) 50%, rgba(70, 69, 84, 0.2) 100%);
+    }
+    .timeline-dot {
+      outline: 4px solid #0b1326;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.05);
+    }
+    .glow-primary {
+      box-shadow: 0 0 24px rgba(128, 131, 255, 0.2);
+    }
+    .glow-primary-btn {
+      box-shadow: 0 8px 32px -8px rgba(192, 193, 255, 0.4);
+    }
+    @keyframes pulse-glow {
+      0%, 100% { opacity: 1; text-shadow: 0 0 8px rgba(192, 193, 255, 0.4); }
+      50% { opacity: 0.8; text-shadow: none; }
+    }
+    .animate-pulse-slow {
+      animation: pulse-glow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    
+    .badge-blur {
+      background: rgba(192, 193, 255, 0.08);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(192, 193, 255, 0.15);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col relative overflow-x-hidden">
+<!-- Ambient background glow -->
+<div class="fixed top-20 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[100px] pointer-events-none -z-10"></div>
+<!-- TopAppBar Component -->
+<header class="fixed top-0 left-0 w-full z-50 bg-background/80 backdrop-blur-md border-b border-white/5 flex justify-between items-center px-container-padding py-stack-sm">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant/50 ring-2 ring-primary/20 ring-offset-2 ring-offset-background">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a young creative professional with short dark hair, wearing a minimalist black turtleneck against a soft-focus studio background with cool slate-blue tones and cinematic side-lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAy8efgJu3rxcXYL-ZvC_JVv2ZRszUmfElueqLJSTe3Zo_2mpqoARoLr5ZA6homWTu9yu9wu3NTGhCjyhhnUOq1XuSf2rO2GyI7F2CWoAteaONh8GL5_ada36w3OIKQBxp4Y7Yi7Z4lANOVDiXJW7URYfn4V3EAyCCnD33k__XknGECHU7IqRx-f6_G24tGGf7iHNiorlpJQpV09bt4nl_9q_PHg9xp469TUWrf8CITMpkAma8frSTpeWzFFR47Q_vxy4zXGTk4keI"/>
+</div>
+<h1 class="font-headline-lg-mobile text-[22px] font-semibold text-white tracking-tight">Good Morning, Alex</h1>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-white transition-colors active:scale-95 transition-transform p-2 rounded-full hover:bg-white/5">
+      notifications
+    </button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 mt-24 mb-40 px-container-padding max-w-2xl mx-auto w-full relative z-10">
+<!-- AI Header Section -->
+<section class="mb-10 flex flex-col items-center text-center">
+<div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full badge-blur text-primary mb-6">
+<span class="material-symbols-outlined text-[16px] animate-pulse-slow" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-label-sm text-[11px] uppercase tracking-[0.15em] font-bold text-primary-fixed-dim">AI Optimized Plan for Today</span>
+</div>
+<p class="font-body-lg text-[15px] leading-relaxed text-on-surface-variant max-w-md mx-auto font-medium">
+        Your schedule has been optimized for peak cognitive performance and deep work windows.
+      </p>
+</section>
+<!-- Timeline Container -->
+<section class="relative">
+<!-- Vertical Line -->
+<div class="absolute left-[9px] top-6 bottom-8 timeline-line"></div>
+<div class="space-y-6 relative">
+<!-- Timeline Item 1 -->
+<div class="flex gap-5 group">
+<div class="relative z-10 pt-4">
+<div class="w-5 h-5 rounded-full bg-surface-container border border-outline-variant/50 flex items-center justify-center timeline-dot group-hover:border-primary/50 transition-colors">
+<div class="w-1.5 h-1.5 rounded-full bg-outline-variant group-hover:bg-primary transition-colors"></div>
+</div>
+</div>
+<div class="glass-card flex-1 p-5 rounded-[20px] transition-all duration-300 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-secondary/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-sm text-[13px] font-bold text-secondary tracking-wide">08:30 AM</span>
+<span class="material-symbols-outlined text-on-surface-variant/70 text-[18px]">light_mode</span>
+</div>
+<h3 class="font-title-md text-[17px] font-semibold text-white mb-1.5 tracking-tight">Morning Kickoff</h3>
+<p class="font-body-md text-[14px] text-on-surface-variant leading-relaxed">Reviewing priorities and checking inbox (15 min).</p>
+</div>
+</div>
+<!-- Timeline Item 2 - Active State Example -->
+<div class="flex gap-5 group">
+<div class="relative z-10 pt-4">
+<div class="w-5 h-5 rounded-full bg-primary/10 border border-primary flex items-center justify-center timeline-dot glow-primary">
+<div class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></div>
+</div>
+</div>
+<div class="glass-card flex-1 p-5 rounded-[20px] transition-all duration-300 relative overflow-hidden border-primary/20 bg-gradient-to-br from-primary/5 to-transparent">
+<div class="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-primary to-primary-container glow-primary"></div>
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-sm text-[13px] font-bold text-primary tracking-wide">09:00 AM</span>
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">psychology</span>
+</div>
+<h3 class="font-title-md text-[17px] font-semibold text-white mb-1.5 tracking-tight">Deep Work: Python Engine</h3>
+<p class="font-body-md text-[14px] text-on-surface-variant leading-relaxed mb-4">High focus window for backend architecture and API optimization.</p>
+<div class="flex gap-2">
+<span class="px-2.5 py-1 rounded-md bg-surface-bright/50 border border-white/5 text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Code</span>
+<span class="px-2.5 py-1 rounded-md bg-error/10 border border-error/20 text-[11px] font-bold uppercase tracking-wider text-error">Critical</span>
+</div>
+</div>
+</div>
+<!-- Timeline Item 3 -->
+<div class="flex gap-5 group">
+<div class="relative z-10 pt-4">
+<div class="w-5 h-5 rounded-full bg-surface-container border border-outline-variant/50 flex items-center justify-center timeline-dot group-hover:border-primary/50 transition-colors">
+<div class="w-1.5 h-1.5 rounded-full bg-outline-variant group-hover:bg-primary transition-colors"></div>
+</div>
+</div>
+<div class="glass-card flex-1 p-5 rounded-[20px] transition-all duration-300 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-secondary/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-sm text-[13px] font-bold text-secondary tracking-wide">01:00 PM</span>
+<span class="material-symbols-outlined text-on-surface-variant/70 text-[18px]">restaurant</span>
+</div>
+<h3 class="font-title-md text-[17px] font-semibold text-white mb-1.5 tracking-tight">Nutritional Break</h3>
+<p class="font-body-md text-[14px] text-on-surface-variant leading-relaxed">Mindful lunch and short digital detox walk.</p>
+</div>
+</div>
+<!-- Timeline Item 4 -->
+<div class="flex gap-5 group">
+<div class="relative z-10 pt-4">
+<div class="w-5 h-5 rounded-full bg-surface-container border border-outline-variant/50 flex items-center justify-center timeline-dot group-hover:border-primary/50 transition-colors">
+<div class="w-1.5 h-1.5 rounded-full bg-outline-variant group-hover:bg-primary transition-colors"></div>
+</div>
+</div>
+<div class="glass-card flex-1 p-5 rounded-[20px] transition-all duration-300 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-secondary/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-sm text-[13px] font-bold text-secondary tracking-wide">03:00 PM</span>
+<span class="material-symbols-outlined text-on-surface-variant/70 text-[18px]">groups</span>
+</div>
+<h3 class="font-title-md text-[17px] font-semibold text-white mb-1.5 tracking-tight">Client Sync: UI Design</h3>
+<p class="font-body-md text-[14px] text-on-surface-variant leading-relaxed">Presentation of new design system anchors and feedback session.</p>
+</div>
+</div>
+<!-- Timeline Item 5 -->
+<div class="flex gap-5 group">
+<div class="relative z-10 pt-4">
+<div class="w-5 h-5 rounded-full bg-surface-container border border-outline-variant/50 flex items-center justify-center timeline-dot group-hover:border-primary/50 transition-colors">
+<div class="w-1.5 h-1.5 rounded-full bg-outline-variant group-hover:bg-primary transition-colors"></div>
+</div>
+</div>
+<div class="glass-card flex-1 p-5 rounded-[20px] transition-all duration-300 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-secondary/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-sm text-[13px] font-bold text-secondary tracking-wide">06:00 PM</span>
+<span class="material-symbols-outlined text-on-surface-variant/70 text-[18px]">fitness_center</span>
+</div>
+<h3 class="font-title-md text-[17px] font-semibold text-white mb-1.5 tracking-tight">HIIT Workout</h3>
+<p class="font-body-md text-[14px] text-on-surface-variant leading-relaxed">Resetting neurochemistry with a high-intensity session.</p>
+</div>
+</div>
+<!-- Timeline Item 6 -->
+<div class="flex gap-5 group">
+<div class="relative z-10 pt-4">
+<div class="w-5 h-5 rounded-full bg-surface-container border border-outline-variant/50 flex items-center justify-center timeline-dot group-hover:border-primary/50 transition-colors">
+<div class="w-1.5 h-1.5 rounded-full bg-outline-variant group-hover:bg-primary transition-colors"></div>
+</div>
+</div>
+<div class="glass-card flex-1 p-5 rounded-[20px] transition-all duration-300 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-secondary/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-sm text-[13px] font-bold text-secondary tracking-wide">08:00 PM</span>
+<span class="material-symbols-outlined text-on-surface-variant/70 text-[18px]">terminal</span>
+</div>
+<h3 class="font-title-md text-[17px] font-semibold text-white mb-1.5 tracking-tight">Learning: Python ML</h3>
+<p class="font-body-md text-[14px] text-on-surface-variant leading-relaxed">Reviewing scikit-learn documentation and model training basics.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Sticky Bottom Controls -->
+<div class="fixed bottom-0 left-0 w-full px-container-padding pb-8 pt-12 bg-gradient-to-t from-background via-background/95 to-transparent z-[60] backdrop-blur-sm">
+<div class="max-w-2xl mx-auto flex flex-col gap-3">
+<button class="w-full h-14 bg-gradient-to-r from-primary to-primary-container text-on-primary rounded-[20px] font-title-md text-[16px] font-semibold flex items-center justify-center gap-2 glow-primary-btn hover:opacity-90 transition-all active:scale-[0.98]">
+        Accept Plan
+      </button>
+<div class="flex gap-3">
+<button class="flex-1 h-12 bg-surface-container/50 backdrop-blur-md border border-white/10 text-white rounded-[16px] font-title-md text-[15px] font-medium flex items-center justify-center gap-2 hover:bg-surface-bright/50 transition-all active:scale-[0.98]">
+          Modify Plan
+        </button>
+<button class="flex-1 h-12 bg-surface-container/50 backdrop-blur-md border border-white/10 text-white rounded-[16px] font-title-md text-[15px] font-medium flex items-center justify-center gap-2 hover:bg-surface-bright/50 transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined text-[18px]">refresh</span>
+          Regenerate
+        </button>
+</div>
+</div>
+</div>
+<script>
+    // Lightweight micro-interactions
+    document.querySelectorAll('.glass-card').forEach(card => {
+      card.addEventListener('click', () => {
+        // Subtle click feedback
+        card.style.transform = 'scale(0.99)';
+        setTimeout(() => card.style.transform = 'scale(1)', 150);
+      });
+    });
+  </script>
+</body></html>

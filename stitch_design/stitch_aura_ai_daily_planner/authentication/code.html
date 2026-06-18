@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Login - Technological Calm</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-tertiary-container": "#3e2400",
+                "tertiary-fixed": "#ffddb8",
+                "on-primary-fixed-variant": "#2f2ebe",
+                "outline-variant": "#464554",
+                "tertiary-container": "#ca8100",
+                "surface-container-highest": "#2d3449",
+                "inverse-primary": "#494bd6",
+                "on-secondary-container": "#00311f",
+                "surface-bright": "#31394d",
+                "on-tertiary-fixed": "#2a1700",
+                "on-secondary": "#003824",
+                "outline": "#908fa0",
+                "on-secondary-fixed-variant": "#005236",
+                "inverse-surface": "#dae2fd",
+                "on-surface": "#dae2fd",
+                "secondary-container": "#00a572",
+                "error-container": "#93000a",
+                "on-secondary-fixed": "#002113",
+                "secondary-fixed": "#6ffbbe",
+                "surface-variant": "#2d3449",
+                "secondary-fixed-dim": "#4edea3",
+                "inverse-on-surface": "#283044",
+                "surface-container-high": "#222a3d",
+                "on-background": "#dae2fd",
+                "on-error-container": "#ffdad6",
+                "primary-container": "#8083ff",
+                "error": "#ffb4ab",
+                "on-error": "#690005",
+                "surface-dim": "#0b1326",
+                "secondary": "#4edea3",
+                "on-tertiary-fixed-variant": "#653e00",
+                "primary-fixed": "#e1e0ff",
+                "background": "#0b1326",
+                "surface-container-lowest": "#060e20",
+                "surface-container-low": "#131b2e",
+                "surface-container": "#171f33",
+                "on-primary-container": "#0d0096",
+                "on-tertiary": "#472a00",
+                "surface-tint": "#c0c1ff",
+                "primary-fixed-dim": "#c0c1ff",
+                "tertiary": "#ffb95f",
+                "tertiary-fixed-dim": "#ffb95f",
+                "on-surface-variant": "#c7c4d7",
+                "on-primary-fixed": "#07006c",
+                "primary": "#c0c1ff",
+                "on-primary": "#1000a9",
+                "surface": "#0b1326"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "stack-lg": "48px",
+                "base": "8px",
+                "stack-md": "24px",
+                "container-padding": "24px",
+                "stack-sm": "12px",
+                "gutter": "16px"
+            },
+            "fontFamily": {
+                "display-time": ["Inter"],
+                "title-md": ["Inter"],
+                "body-lg": ["Inter"],
+                "body-md": ["Inter"],
+                "label-sm": ["Inter"],
+                "headline-lg-mobile": ["Inter"],
+                "headline-lg": ["Inter"]
+            },
+            "fontSize": {
+                "display-time": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "title-md": ["18px", {"lineHeight": "24px", "fontWeight": "500"}],
+                "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body {
+            background-color: #0b1326;
+            color: #dae2fd;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+        }
+
+        .glass-card {
+            background: rgba(23, 31, 51, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .auth-gradient {
+            background: radial-gradient(circle at top right, rgba(192, 193, 255, 0.15), transparent 40%),
+                        radial-gradient(circle at bottom left, rgba(78, 222, 163, 0.05), transparent 40%);
+        }
+
+        .floating-blob {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: #8083ff;
+            filter: blur(100px);
+            border-radius: 50%;
+            opacity: 0.1;
+            z-index: -1;
+            animation: float 20s infinite alternate ease-in-out;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(100px, 50px); }
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="flex items-center justify-center min-h-screen p-container-padding auth-gradient">
+<!-- Animated background elements -->
+<div class="floating-blob top-0 right-0"></div>
+<div class="floating-blob bottom-0 left-0" style="background: #4edea3; animation-delay: -5s;"></div>
+<main class="w-full max-w-md">
+<!-- Brand identity above the card -->
+<div class="flex flex-col items-center mb-stack-md">
+<div class="w-16 h-16 mb-stack-sm flex items-center justify-center bg-primary-container rounded-[24px] shadow-lg">
+<span class="material-symbols-outlined text-on-primary-container text-[40px]">auto_awesome</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary tracking-tight">Nexus AI</h1>
+</div>
+<!-- Login Card -->
+<div class="glass-card p-8 rounded-[32px] w-full transition-all duration-500 hover:shadow-primary/10">
+<header class="mb-stack-md text-center">
+<h2 class="font-title-md text-title-md text-on-surface mb-2">Welcome Back</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Focus starts with a single step.</p>
+</header>
+<div class="flex flex-col gap-4">
+<!-- Social Auth Buttons -->
+<button class="flex items-center justify-center gap-3 w-full py-4 px-6 bg-surface-container-high hover:bg-surface-bright border border-outline-variant rounded-full font-title-md text-title-md text-on-surface transition-all active:scale-95 group">
+<svg class="w-5 h-5" viewbox="0 0 24 24">
+<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+<path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"></path>
+<path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+</svg>
+                    Continue with Google
+                </button>
+<button class="flex items-center justify-center gap-3 w-full py-4 px-6 bg-surface-container-high hover:bg-surface-bright border border-outline-variant rounded-full font-title-md text-title-md text-on-surface transition-all active:scale-95">
+<span class="material-symbols-outlined text-primary">mail</span>
+                    Continue with Email
+                </button>
+<div class="relative my-4 flex items-center">
+<div class="flex-grow border-t border-outline-variant"></div>
+<span class="flex-shrink mx-4 text-label-sm font-label-sm text-outline">OR</span>
+<div class="flex-grow border-t border-outline-variant"></div>
+</div>
+<button class="w-full py-4 px-6 bg-primary hover:bg-primary/90 text-on-primary rounded-full font-title-md text-title-md shadow-lg shadow-primary/20 transition-all active:scale-95 hover:shadow-primary/40">
+                    Sign Up Now
+                </button>
+<button class="w-full py-2 px-6 font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors mt-2 uppercase tracking-widest active:scale-95">
+                    Continue as Guest
+                </button>
+</div>
+<!-- AI Insight Mini-Banner -->
+<div class="mt-stack-lg p-4 bg-primary-container/10 border border-primary/20 rounded-2xl flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<p class="font-body-md text-[13px] leading-tight text-on-surface-variant">
+<span class="text-primary font-semibold">Smart Sync:</span> Join 50,000+ high-performers optimizing their focus time today.
+                </p>
+</div>
+</div>
+<!-- Footer Links -->
+<footer class="mt-stack-md flex justify-center gap-base text-label-sm font-label-sm text-outline">
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<span>•</span>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+</footer>
+</main>
+<!-- Interactive script for subtle card tilt -->
+<script>
+        const card = document.querySelector('.glass-card');
+        const container = document.body;
+
+        container.addEventListener('mousemove', (e) => {
+            const xAxis = (window.innerWidth / 2 - e.pageX) / 45;
+            const yAxis = (window.innerHeight / 2 - e.pageY) / 45;
+            card.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+        });
+
+        container.addEventListener('mouseenter', () => {
+            card.style.transition = 'none';
+        });
+
+        container.addEventListener('mouseleave', () => {
+            card.style.transition = 'all 0.5s ease';
+            card.style.transform = `rotateY(0deg) rotateX(0deg)`;
+        });
+    </script>
+</body></html>

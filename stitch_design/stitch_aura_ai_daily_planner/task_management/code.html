@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tasks - Intelligent Minimalism</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-container": "#3e2400",
+                    "tertiary-fixed": "#ffddb8",
+                    "on-primary-fixed-variant": "#2f2ebe",
+                    "outline-variant": "#464554",
+                    "tertiary-container": "#ca8100",
+                    "surface-container-highest": "#2d3449",
+                    "inverse-primary": "#494bd6",
+                    "on-secondary-container": "#00311f",
+                    "surface-bright": "#31394d",
+                    "on-tertiary-fixed": "#2a1700",
+                    "on-secondary": "#003824",
+                    "outline": "#908fa0",
+                    "on-secondary-fixed-variant": "#005236",
+                    "inverse-surface": "#dae2fd",
+                    "on-surface": "#dae2fd",
+                    "secondary-container": "#00a572",
+                    "error-container": "#93000a",
+                    "on-secondary-fixed": "#002113",
+                    "secondary-fixed": "#6ffbbe",
+                    "surface-variant": "#2d3449",
+                    "secondary-fixed-dim": "#4edea3",
+                    "inverse-on-surface": "#283044",
+                    "surface-container-high": "#222a3d",
+                    "on-background": "#dae2fd",
+                    "on-error-container": "#ffdad6",
+                    "primary-container": "#8083ff",
+                    "error": "#ffb4ab",
+                    "on-error": "#690005",
+                    "surface-dim": "#0b1326",
+                    "secondary": "#4edea3",
+                    "on-tertiary-fixed-variant": "#653e00",
+                    "primary-fixed": "#e1e0ff",
+                    "background": "#0b1326",
+                    "surface-container-lowest": "#060e20",
+                    "surface-container-low": "#131b2e",
+                    "surface-container": "#171f33",
+                    "on-primary-container": "#0d0096",
+                    "on-tertiary": "#472a00",
+                    "surface-tint": "#c0c1ff",
+                    "primary-fixed-dim": "#c0c1ff",
+                    "tertiary": "#ffb95f",
+                    "tertiary-fixed-dim": "#ffb95f",
+                    "on-surface-variant": "#c7c4d7",
+                    "on-primary-fixed": "#07006c",
+                    "primary": "#c0c1ff",
+                    "on-primary": "#1000a9",
+                    "surface": "#0b1326"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-lg": "48px",
+                    "base": "8px",
+                    "stack-md": "24px",
+                    "container-padding": "24px",
+                    "stack-sm": "12px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "display-time": ["Inter"],
+                    "title-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "display-time": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "title-md": ["18px", {"lineHeight": "24px", "fontWeight": "500"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0b1326;
+            color: #dae2fd;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+            line-height: 1;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+        .task-card-active {
+            border-left: 2px solid #8083ff;
+        }
+        .task-completed {
+            opacity: 0.4;
+            text-decoration: line-through;
+        }
+        .ai-aura {
+            background: rgba(128, 131, 255, 0.1);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(128, 131, 255, 0.2);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #464554;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="flex flex-col min-h-screen">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-surface flex justify-between items-center w-full px-container-padding py-stack-sm h-16">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A cinematic, high-quality close-up portrait of a professional individual with soft studio lighting. The background is a blurred, dark minimalist office space in shades of slate and indigo. The aesthetic is sophisticated and calm, emphasizing a focused, successful lifestyle." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIFHKoZ64lJIWqjgTKU-mrq6jv3rLesW9lVYN1OnxnGIjSnnRUB-Iy-nJjeX6OqqVjc0fnnaYQ4Pp2G9jRVF_dl_OZzV53Lt0tBlFAsrg4TCbkfQO6Odq4HjAAoXSQkkcbs9vH7X21ncP1DZ3T8R5Vacu3W8102VoCbOTF-M1WJPvmgzmd3sKnw5g5WdonGEtRFjA96lml7xQoduC4Z8eoVkLvKh_VH9rF4_UU6bxDC6c9s8XYsfByxeWYud6seACzRyfz_ismI5U0"/>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">Good Morning, Alex</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:opacity-80 transition-opacity Active: scale-95 transition-transform">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</header>
+<!-- Main Content -->
+<main class="flex-1 mt-16 mb-24 px-container-padding max-w-5xl mx-auto w-full">
+<!-- Search & Filter Bar -->
+<section class="py-stack-md">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-xl py-3 pl-12 pr-4 text-body-md focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none transition-all" placeholder="Search tasks..." type="text"/>
+</div>
+</section>
+<!-- Task List Container -->
+<div class="space-y-stack-lg custom-scrollbar">
+<!-- TODAY Section -->
+<section>
+<div class="flex items-center justify-between mb-stack-sm">
+<h2 class="font-title-md text-title-md text-primary flex items-center gap-2">
+                        Today <span class="text-on-surface-variant font-normal text-body-md ml-2">May 24</span>
+</h2>
+<span class="text-label-sm text-secondary px-2 py-1 bg-secondary-container/10 rounded">3 REMAINING</span>
+</div>
+<div class="grid grid-cols-1 gap-4">
+<!-- Task Item -->
+<div class="glass-card p-4 rounded-[24px] task-card-active group hover:bg-surface-container-high transition-all">
+<div class="flex items-center justify-between gap-4">
+<div class="flex items-center gap-4 flex-1">
+<button class="w-6 h-6 border-2 border-primary-container rounded-full flex items-center justify-center hover:bg-primary-container/20 transition-colors">
+<span class="material-symbols-outlined text-[16px] text-transparent group-hover:text-primary">check</span>
+</button>
+<div>
+<h3 class="font-body-lg text-body-lg text-on-surface">Python Learning</h3>
+<div class="flex items-center gap-3 mt-1">
+<span class="text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span> 8:00 PM
+                                        </span>
+<span class="text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">timer</span> 2h
+                                        </span>
+<span class="ai-aura px-2 py-0.5 rounded-full text-[10px] text-primary-container font-bold uppercase tracking-wider">AI Optimized</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="bg-error-container/20 text-error text-label-sm px-2 py-1 rounded">High</span>
+<button class="text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Task Item (Completed) -->
+<div class="glass-card p-4 rounded-[24px] task-completed transition-all bg-surface-container-low">
+<div class="flex items-center justify-between gap-4">
+<div class="flex items-center gap-4 flex-1">
+<div class="w-6 h-6 bg-primary-container rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px] text-on-primary-container" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div>
+<h3 class="font-body-lg text-body-lg text-on-surface">Morning Workout</h3>
+<div class="flex items-center gap-3 mt-1">
+<span class="text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span> 6:30 AM
+                                        </span>
+<span class="text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">timer</span> 45m
+                                        </span>
+</div>
+</div>
+</div>
+<span class="bg-outline-variant/30 text-on-surface-variant text-label-sm px-2 py-1 rounded">Done</span>
+</div>
+</div>
+<!-- Task Item -->
+<div class="glass-card p-4 rounded-[24px] task-card-active group hover:bg-surface-container-high transition-all">
+<div class="flex items-center justify-between gap-4">
+<div class="flex items-center gap-4 flex-1">
+<button class="w-6 h-6 border-2 border-outline-variant rounded-full flex items-center justify-center hover:bg-primary-container/20 transition-colors">
+<span class="material-symbols-outlined text-[16px] text-transparent group-hover:text-primary">check</span>
+</button>
+<div>
+<h3 class="font-body-lg text-body-lg text-on-surface">Product Strategy Meeting</h3>
+<div class="flex items-center gap-3 mt-1">
+<span class="text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span> 2:00 PM
+                                        </span>
+<span class="text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">timer</span> 1h
+                                        </span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="bg-tertiary-container/20 text-tertiary text-label-sm px-2 py-1 rounded">Medium</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- TOMORROW Section -->
+<section>
+<div class="flex items-center justify-between mb-stack-sm">
+<h2 class="font-title-md text-title-md text-on-surface-variant flex items-center gap-2">
+                        Tomorrow <span class="text-outline font-normal text-body-md ml-2">May 25</span>
+</h2>
+</div>
+<div class="grid grid-cols-1 gap-4">
+<div class="glass-card p-4 rounded-[24px] group hover:bg-surface-container-high transition-all">
+<div class="flex items-center justify-between gap-4">
+<div class="flex items-center gap-4 flex-1">
+<button class="w-6 h-6 border-2 border-outline-variant rounded-full flex items-center justify-center"></button>
+<div>
+<h3 class="font-body-lg text-body-lg text-on-surface">Grocery Shopping</h3>
+<div class="flex items-center gap-3 mt-1">
+<span class="text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span> 5:30 PM
+                                        </span>
+<span class="text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">timer</span> 40m
+                                        </span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="bg-secondary-container/20 text-secondary text-label-sm px-2 py-1 rounded">Low</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- UPCOMING Section -->
+<section>
+<div class="flex items-center justify-between mb-stack-sm">
+<h2 class="font-title-md text-title-md text-on-surface-variant flex items-center gap-2">
+                        Upcoming
+                    </h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Multi-column for upcoming to save vertical space on desktop -->
+<div class="glass-card p-4 rounded-[24px] border-dashed border-outline-variant/30 flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">event</span>
+</div>
+<div>
+<p class="text-label-sm text-outline">Next Monday</p>
+<p class="text-body-md font-medium">Monthly Portfolio Review</p>
+</div>
+</div>
+<div class="glass-card p-4 rounded-[24px] border-dashed border-outline-variant/30 flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">fitness_center</span>
+</div>
+<div>
+<p class="text-label-sm text-outline">Next Tuesday</p>
+<p class="text-body-md font-medium">HIIT Training Session</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Floating Action Button (FAB) -->
+<button class="fixed right-6 bottom-24 w-14 h-14 bg-primary-container text-on-primary-container rounded-[16px] shadow-[0_8px_30px_rgb(128,131,255,0.3)] flex items-center justify-center z-50 hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[28px]">add</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-gutter py-base bg-surface-container dark:bg-surface-container rounded-t-xl shadow-md border-t border-outline-variant">
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:text-primary transition-colors Active: scale-90 duration-200">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm mt-1">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-full px-4 py-1 Active: scale-90 duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">checklist</span>
+<span class="font-label-sm text-label-sm mt-1">Tasks</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:text-primary transition-colors Active: scale-90 duration-200">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="font-label-sm text-label-sm mt-1">AI Assistant</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:text-primary transition-colors Active: scale-90 duration-200">
+<span class="material-symbols-outlined">insights</span>
+<span class="font-label-sm text-label-sm mt-1">Analytics</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:text-primary transition-colors Active: scale-90 duration-200">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm mt-1">Profile</span>
+</button>
+</nav>
+<script>
+        // Simple Micro-interactions
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.boxShadow = "0 10px 40px -10px rgba(128, 131, 255, 0.15)";
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.boxShadow = "none";
+            });
+        });
+
+        // Search Input Glow Effect
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.style.filter = "drop-shadow(0 0 8px rgba(128, 131, 255, 0.2))";
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.style.filter = "none";
+        });
+    </script>
+</body></html>
